@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Daily Quest 🌷</title>
+    <meta name="theme-color" content="#C8D8FF">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">🌷 My Daily Quest</div>
+        <div id="todayDate"></div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <p class="eyebrow">YOUR LITTLE STEPS MATTER ✨</p>
+                <h1>Hello, lovely! ☁️</h1>
+                <p>Make today your own beautiful adventure.</p>
+            </div>
+            <div class="welcome-art">🧸</div>
+        </section>
+
+        <section class="stats">
+            <article class="stat-card">
+                <span>🌸</span>
+                <p>Today's progress</p>
+                <h2 id="progressPercent">0%</h2>
+                <div class="track">
+                    <div id="progressBar" class="fill"></div>
+                </div>
+                <small id="questCount">0 quests completed</small>
+            </article>
+            <article class="stat-card">
+                <span>⭐</span>
+                <p>Quest points</p>
+                <h2 id="totalPoints">0</h2>
+                <small id="levelName">Little beginner</small>
+            </article>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR DAILY ADVENTURE</p>
+                    <h2>Today's quests 📝</h2>
+                </div>
+                <span class="pill" id="questCountPill">0 / 0</span>
+            </div>
+
+            <div id="habitSections"></div>
+
+            <form id="habitForm" class="add-form">
+                <input id="habitInput" placeholder="Add your own quest..." maxlength="70" required>
+                <button type="submit">+ Add</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">HYDRATION CORNER</p>
+                    <h2>Water tracker 💧</h2>
+                </div>
+                <span>🫧</span>
+            </div>
+            <div class="water-number">
+                <strong id="waterAmount">0</strong> ml
+            </div>
+            <label for="waterGoal">Personal reminder goal (ml)</label>
+            <input id="waterGoal" type="number" min="250" max="5000" step="250">
+            <div class="track">
+                <div id="waterBar" class="fill"></div>
+            </div>
+            <div class="actions">
+                <button id="addWater" type="button">+ 250 ml 💧</button>
+                <button id="removeWater" class="soft-button" type="button">− 250 ml</button>
+            </div>
+            <p class="helper">This is a flexible reminder, not a compulsory target. Drink according to your needs.</p>
+        </section>
+
+        <section class="panel">
+            <p class="eyebrow">TAKE CARE OF YOURSELF</p>
+            <h2>My health journal 💗</h2>
+
+            <details>
+                <summary>🌷 Period notes</summary>
+                <label for="periodDate">Period start date (optional)</label>
+                <input id="periodDate" type="date">
+                <label for="periodNotes">Private notes</label>
+                <textarea id="periodNotes" placeholder="Optional personal notes..."></textarea>
+                <button id="savePeriod" type="button">Save period notes</button>
+            </details>
+
+            <details>
+                <summary>💊 Medicine reminder log</summary>
+                <label for="medicineName">Reminder name</label>
+                <input id="medicineName" placeholder="Medicine or reminder name">
+                <label class="inline-check">
+                    <input id="medicineTaken" type="checkbox">
+                    Mark as taken according to my prescribed instructions
+                </label>
+                <button id="saveMedicine" type="button">Save today's log</button>
+                <p id="medicineStatus" class="helper"></p>
+            </details>
+
+            <details>
+                <summary>🫧 Hair wash tracker</summary>
+                <label for="hairDate">Next planned wash day</label>
+                <input id="hairDate" type="date">
+                <label class="inline-check">
+                    <input id="hairDone" type="checkbox">
+                    Mark hair wash completed today
+                </label>
+                <button id="saveHair" type="button">Save hair record</button>
+                <p id="hairStatus" class="helper"></p>
+            </details>
+            <details open>
+                <summary>🍓 Daily Nutrition Tracker</summary>
+
+                <div class="nutrition-dashboard">
+
+                    <h3>Today's nutrition ✨</h3>
+
+                    <div class="nutrition-card">
+                        <div class="nutrition-heading">
+                            <span>🔥 Calories</span>
+                            <strong id="totalCalories">0 kcal</strong>
+                        </div>
+                        <div class="nutrition-bar">
+                            <div id="calorieBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="nutrition-card">
+                        <div class="nutrition-heading">
+                            <span>🥚 Protein</span>
+                            <strong id="totalProtein">0 g</strong>
+                        </div>
+                        <div class="nutrition-bar">
+                            <div id="proteinBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="nutrition-card">
+                        <div class="nutrition-heading">
+                            <span>🌾 Carbohydrates</span>
+                            <strong id="totalCarbs">0 g</strong>
+                        </div>
+                        <div class="nutrition-bar">
+                            <div id="carbsBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="nutrition-card">
+                        <div class="nutrition-heading">
+                            <span>🌿 Fibre</span>
+                            <strong id="totalFiber">0 g</strong>
+                        </div>
+                        <div class="nutrition-bar">
+                            <div id="fiberBar"></div>
+                        </div>
+                    </div>
+
+                    <h3>➕ Add your food</h3>
+
+                    <label for="mealType">Meal</label>
+                    <select id="mealType">
+                        <option>Breakfast</option>
+                        <option>Lunch</option>
+                        <option>Snack</option>
+                        <option>Dinner</option>
+                    </select>
+
+                    <label for="foodName">Food name</label>
+                    <input id="foodName" placeholder="Example: rice and dal">
+
+                    <label for="foodCalories">Calories (kcal)</label>
+                    <input id="foodCalories" type="number" min="0" step="any">
+
+                    <label for="foodProtein">Protein (g)</label>
+                    <input id="foodProtein" type="number" min="0" step="any">
+
+                    <label for="foodCarbs">Carbohydrates (g)</label>
+                    <input id="foodCarbs" type="number" min="0" step="any">
+
+                    <label for="foodFiber">Fibre (g)</label>
+                    <input id="foodFiber" type="number" min="0" step="any">
+
+                    <button id="saveMeal" type="button">
+                        Save food 💗
+                    </button>
+
+                    <h3>Today's food diary</h3>
+                    <div id="mealHistory"></div>
+
+                </div>
+            </details>
+            <section class="card">
+                <h2>♡ My Little Calendar ♡</h2>
+
+                <div class="calendar-header">
+                    <button id="prevMonth">‹</button>
+                    <h3 id="calendarMonth"></h3>
+                    <button id="nextMonth">›</button>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <span>Sun</span><span>Mon</span><span>Tue</span>
+                    <span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+
+                <div id="calendarDays" class="calendar-days"></div>
+            </section>
+
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR PROGRESS</p>
+                    <h2>Weekly journey 🌈</h2>
+                </div>
+                <span>Monday – Sunday</span>
+            </div>
+            <div id="weekView" class="week-view"></div>
+            <p id="weekSummary" class="helper"></p>
+            <div class="actions">
+                <button id="weeklyTest" type="button">📝 Record weekly test</button>
+            </div>
+            <div id="testHistory"></div>
+        </section>
+
+        <section class="reward-card">
+            <p class="eyebrow">CELEBRATE YOUR LITTLE WINS</p>
+            <h2>Your reward corner 🏆</h2>
+            <p id="rewardMessage">Your next achievement is waiting!</p>
+            <div id="badgeList" class="badge-list"></div>
+        </section>
+
+        <section class="panel privacy">
+            <h2>🔒 Your privacy</h2>
+            <p>Your records are stored in this browser on this device. They are not uploaded to a cloud account.</p>
+            <button id="exportData" class="soft-button" type="button">Export my backup</button>
+            <button id="clearData" class="danger-button" type="button">Clear all app data</button>
+            <p class="helper">Export a backup before clearing your records. Anyone with access to this browser profile
+                may be able to view its local data.</p>
+        </section>
+
+        <footer>Small steps, soft days, big dreams. 💜</footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
